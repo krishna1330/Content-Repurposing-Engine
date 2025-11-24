@@ -1,0 +1,16 @@
+﻿@model string
+
+@{
+    ViewData["Title"] = "Extracted Text";
+}
+
+<div class="container py-4">
+    <h2 class="mb-3">Extracted Text</h2>
+    <div class="card shadow">
+        <div class="card-body" style="white-space: pre-wrap;">
+            @Model
+        </div>
+    </div>
+
+    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary mt-3">Back</a>
+</div>

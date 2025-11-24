@@ -1,0 +1,375 @@
+﻿@model Content_Repurposing_Engine.ViewModels.AuthPageViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Login / Register";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --purple: #6A5ACD;
+            --pink: #FFBEE3;
+            --blue: #A8D8FF;
+            --bg: linear-gradient(135deg, #F7F2FF, #FFF7FB);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* MAIN WRAPPER */
+        .auth-wrapper {
+            width: 95%;
+            max-width: 1100px;
+            background: rgba(255,255,255,0.55);
+            backdrop-filter: blur(22px);
+            box-shadow: 0 20px 60px rgba(140,110,255,0.15);
+            border-radius: 24px;
+            display: flex;
+            overflow: hidden;
+            animation: fadeInSmooth .9s ease-out;
+        }
+
+        /* ===========================================
+                   LEFT PANEL — BRAND NEW PREMIUM DESIGN
+                =========================================== */
+        .left {
+            flex: 1;
+            padding: 60px 50px;
+            background: radial-gradient(circle at 20% 20%, #FFE3F8aa, transparent 70%), radial-gradient(circle at 80% 80%, #DCD1FFaa, transparent 70%), linear-gradient(180deg, #F7E8FFcc, #FDF3FFdd);
+            position: relative;
+            overflow: hidden;
+            color: #4a4166;
+        }
+
+        /* Aurora Floating Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(45px);
+            opacity: 0.55;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        .blob1 {
+            width: 260px;
+            height: 260px;
+            background: var(--pink);
+            top: -40px;
+            left: -40px;
+        }
+
+        .blob2 {
+            width: 300px;
+            height: 300px;
+            background: var(--blue);
+            bottom: -60px;
+            right: -30px;
+            animation-duration: 12s;
+        }
+
+        .blob3 {
+            width: 200px;
+            height: 200px;
+            background: var(--purple);
+            top: 40%;
+            left: 40%;
+            animation-duration: 14s;
+        }
+
+        @@keyframes float {
+            from {
+                transform: translateY(0px);
+            }
+
+            to {
+                transform: translateY(-25px);
+            }
+        }
+
+        .left-content {
+            position: relative;
+            z-index: 5;
+        }
+
+        .app-title {
+            font-size: 38px;
+            font-weight: 800;
+            color: #3b3560;
+            margin-bottom: 14px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #5f587a;
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+
+        .pill-feature {
+            padding: 10px 16px;
+            background: rgba(255,255,255,0.55);
+            border-radius: 12px;
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #4e466d;
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.35);
+        }
+
+            .pill-feature i {
+                font-size: 18px;
+                color: #8d6cff;
+            }
+
+        /* ===========================================
+                   RIGHT PANEL — FORM AREA
+                =========================================== */
+        .right {
+            width: 430px;
+            background: #fff;
+            padding: 42px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: .25s;
+            color: #5b537d;
+        }
+
+            .tab.active {
+                background: linear-gradient(90deg, var(--pink), var(--purple));
+                color: white;
+                box-shadow: 0 8px 20px rgba(140,110,255,0.25);
+            }
+
+        /* FLIP CARD ANIMATION */
+        .flip-container {
+            position: relative;
+            height: 420px;
+            perspective: 1500px;
+        }
+
+        .flip-card {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            transition: 0.7s cubic-bezier(.2,.85,.25,1);
+        }
+
+        .show-register {
+            transform: rotateY(-180deg);
+        }
+
+        .form-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+        }
+
+        #register-panel {
+            transform: rotateY(180deg);
+        }
+
+        .form-control {
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--blue), var(--purple));
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        /* LOADER */
+        #loaderOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(255,255,255,0.4);
+            backdrop-filter: blur(12px);
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .loader-box {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(22px);
+            padding: 40px 50px;
+            border-radius: 26px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(120,90,255,0.25);
+        }
+
+        @@keyframes fadeInSmooth {
+            from {
+                opacity: 0;
+                transform: scale(0.94);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- LOADER -->
+    <div id="loaderOverlay">
+        <div class="loader-box">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;"></div>
+            <p class="mt-3 fw-bold text-dark">Please wait...</p>
+        </div>
+    </div>
+
+
+    <!-- MAIN UI -->
+    <div class="auth-wrapper">
+
+        <!-- NEW PREMIUM LEFT PANEL -->
+        <div class="left">
+
+            <!-- Floating aurora blobs -->
+            <div class="blob blob1"></div>
+            <div class="blob blob2"></div>
+            <div class="blob blob3"></div>
+
+            <div class="left-content">
+                <h1 class="app-title">Content Repurposing Engine</h1>
+                <p class="subtitle">
+                    Transform your ideas into platform-perfect content with AI-powered precision.
+                    Beautiful UI. Fast results. Premium experience.
+                </p>
+
+                <div class="pill-feature"><i class="bi bi-lightning"></i> Ultra-fast processing</div><br />
+                <div class="pill-feature"><i class="bi bi-shield-check"></i> Secure & Private</div><br />
+                <div class="pill-feature"><i class="bi bi-stars"></i> AI-enhanced content quality</div>
+            </div>
+        </div>
+
+
+        <!-- RIGHT PANEL -->
+        <div class="right">
+
+            <div class="tabs">
+                <div class="tab active" id="tab-login">Login</div>
+                <div class="tab" id="tab-register">Register</div>
+            </div>
+
+            <div class="flip-container">
+                <div class="flip-card" id="flipCard">
+
+                    <!-- LOGIN FORM -->
+                    <div class="form-face" id="login-panel">
+                        <h3>Welcome Back</h3>
+                        <form id="loginForm" asp-controller="Auth" asp-action="Login" method="post">
+                            @Html.AntiForgeryToken()
+                            <label>Email</label>
+                            <input asp-for="Login.Email" class="form-control mb-3" />
+
+                            <label>Password</label>
+                            <input asp-for="Login.Password" type="password" class="form-control mb-3" />
+
+                            <button class="btn btn-primary w-100 mt-2">Login</button>
+                        </form>
+                    </div>
+
+                    <!-- REGISTER FORM -->
+                    <div class="form-face" id="register-panel">
+                        <h3>Create Account</h3>
+                        <form id="registerForm" asp-controller="Auth" asp-action="Register" method="post">
+                            @Html.AntiForgeryToken()
+
+                            <label>Username</label>
+                            <input asp-for="Register.Username" class="form-control mb-3" />
+
+                            <label>Email</label>
+                            <input asp-for="Register.Email" class="form-control mb-3" />
+
+                            <label>Password</label>
+                            <input asp-for="Register.Password" type="password" class="form-control mb-3" />
+
+                            <button class="btn btn-primary w-100 mt-2">Register</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="/Home/Index"
+                   class="btn btn-outline-primary px-4 py-2"
+                   style="border-radius: 12px; font-weight: 700;">
+                    ⬅ Back to Home
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <script>
+        const card = document.getElementById("flipCard");
+        const loginTab = document.getElementById("tab-login");
+        const registerTab = document.getElementById("tab-register");
+
+        loginTab.onclick = () => {
+            card.classList.remove("show-register");
+            loginTab.classList.add("active");
+            registerTab.classList.remove("active");
+        };
+
+        registerTab.onclick = () => {
+            card.classList.add("show-register");
+            registerTab.classList.add("active");
+            loginTab.classList.remove("active");
+        };
+
+        function showLoader() {
+            document.getElementById("loaderOverlay").style.display = "flex";
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", showLoader);
+        document.getElementById("registerForm").addEventListener("submit", showLoader);
+    </script>
+
+</body>
+</html>

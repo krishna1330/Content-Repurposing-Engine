@@ -1,0 +1,440 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Content Repurposing Engine";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+
+    :root {
+        --glass: rgba(255,255,255,0.55);
+        --glass-2: rgba(255,255,255,0.32);
+        --glass-border: rgba(255,255,255,0.6);
+        --shadow: 0 20px 50px rgba(160,140,255,0.28);
+        --radius: 18px;
+        --text-dark: #333;
+        --text-muted: #777;
+        --tick-color: #4A3AFF;
+        --linkedin: #0A66C2;
+        --twitter: #1DA1F2;
+        --blog: #6c63ff;
+        --reddit: #FF4500;
+        --youtube: #FF0000;
+        --newsletter: #ffb700;
+    }
+
+    body {
+        background: linear-gradient(180deg,#EEF4FF 0%,#F8E9FF 80%);
+        font-family: Inter, sans-serif;
+        animation: fadeIn .8s ease-out;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .page-shell {
+        display: flex;
+        justify-content: center;
+        padding: 55px 20px 100px;
+    }
+
+    .content-grid {
+        max-width: 1280px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 42% 58%;
+        gap: 40px;
+    }
+
+    /* LEFT PANEL */
+    .hero-card {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius);
+        padding: 40px 32px;
+        backdrop-filter: blur(22px);
+        box-shadow: var(--shadow);
+    }
+
+        .hero-card h1 {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+    .hero-desc {
+        font-size: 16px;
+        color: var(--text-muted);
+        margin-bottom: 25px;
+        line-height: 1.55;
+    }
+
+    .start-btn {
+        background: linear-gradient(90deg,#FFB8E8,#D3C1FF);
+        padding: 12px 26px;
+        border-radius: 14px;
+        border: none;
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+        margin-bottom: 20px;
+        transition: .25s;
+    }
+
+        .start-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 38px rgba(190,150,255,0.38);
+        }
+
+    .feature-item {
+        background: var(--glass-2);
+        border: 1px solid var(--glass-border);
+        padding: 12px 14px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+        color: #555;
+    }
+
+    /* RIGHT PANEL */
+    .generator-card {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius);
+        padding: 34px;
+        backdrop-filter: blur(22px);
+        box-shadow: var(--shadow);
+    }
+
+    .input-pill {
+        padding: 14px;
+        border-radius: 14px;
+        border: 1px solid var(--glass-border);
+        background: var(--glass-2);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        justify-content: center;
+        width: 100%;
+        transition: .25s;
+    }
+
+        .input-pill.selected {
+            background: linear-gradient(90deg,#FFD5F4,#D6CCFF);
+            border-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 26px rgba(140,120,255,0.22);
+        }
+
+    .glass-input {
+        background: var(--glass-2);
+        border: 1px solid var(--glass-border);
+        padding: 14px;
+        border-radius: 14px;
+        margin-top: 12px;
+        width: 100%;
+    }
+
+    /* Platform Cards */
+    .platform-card {
+        padding: 14px;
+        background: var(--glass-2);
+        border-radius: 14px;
+        border: 1px solid var(--glass-border);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        cursor: pointer;
+        transition: .25s ease;
+        position: relative;
+        font-weight: 600;
+    }
+
+        .platform-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(160,140,255,0.25);
+        }
+
+        .platform-card.selected {
+            background: linear-gradient(90deg,#C4FFE3,#E2D0FF);
+            border-color: white;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(140,120,255,0.3);
+        }
+
+    .platform-icon {
+        font-size: 22px;
+        width: 28px;
+    }
+
+    .tick {
+        position: absolute;
+        right: 12px;
+        top: 14px;
+        font-size: 22px;
+        opacity: 0;
+        color: var(--tick-color);
+    }
+
+    .platform-card.selected .tick {
+        opacity: 1;
+        animation: tickPop .35s ease forwards;
+    }
+
+    @@keyframes tickPop {
+        0% {
+            transform: scale(0.4) rotate(-25deg);
+            opacity: 0;
+        }
+
+        60% {
+            transform: scale(1.15) rotate(2deg);
+            opacity: 1;
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    .submit-btn {
+        background: linear-gradient(90deg,#FFAFE2,#C7B3FF);
+        padding: 12px 22px;
+        border-radius: 12px;
+        border: none;
+        color: white;
+        font-weight: 700;
+        transition: .25s;
+    }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(180,150,255,0.3);
+        }
+
+
+    /* Loader */
+    .glass-loader-overlay {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,0.4);
+        backdrop-filter: blur(18px);
+        z-index: 9999;
+    }
+
+    .glass-loader {
+        display: flex;
+        gap: 16px;
+    }
+
+        .glass-loader .circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#FEC8FF,#C5B7FF);
+            animation: loaderPop 1s infinite ease-in-out;
+        }
+
+            .glass-loader .circle:nth-child(2) {
+                animation-delay: .15s;
+            }
+
+            .glass-loader .circle:nth-child(3) {
+                animation-delay: .3s;
+            }
+
+            .glass-loader .circle:nth-child(4) {
+                animation-delay: .45s;
+            }
+
+    @@keyframes loaderPop {
+        50% {
+            transform: translateY(-12px) scale(1.3);
+        }
+    }
+
+</style>
+
+
+<!-- GLOBAL LOADER -->
+<div id="glassLoader" class="glass-loader-overlay">
+    <div class="glass-loader">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+    <p class="loader-text">Generating magic...</p>
+</div>
+
+
+
+<div class="page-shell">
+    <div class="content-grid">
+
+        <!-- LEFT -->
+        <section class="hero-card">
+            <h1>Turn content into platform-ready posts</h1>
+            <p class="hero-desc">Upload a file, paste text, or submit a URL — instantly generate polished posts.</p>
+
+            <button class="start-btn" onclick="document.getElementById('formSection').scrollIntoView({behavior:'smooth'})">
+                Start Creating
+            </button>
+
+            <div class="feature-item"><i class="bi bi-file-earmark-text"></i> Supports PDF, DOCX, TXT</div>
+            <div class="feature-item"><i class="bi bi-lightning"></i> Fast — 10–25 seconds</div>
+            <div class="feature-item"><i class="bi bi-shield-check"></i> Private and secure</div>
+            <div class="feature-item"><i class="bi bi-stars"></i> AI-powered writing</div>
+        </section>
+
+        <!-- RIGHT -->
+        <aside class="generator-card" id="formSection">
+
+            <h3 class="fw-bold mb-2">Create platform-specific posts</h3>
+            <p class="text-muted">Choose input type and target platforms</p>
+
+            <form asp-action="UploadFile" asp-controller="Home" method="post" enctype="multipart/form-data">
+
+                <!-- Input Type -->
+                <div class="d-flex gap-3 mt-3">
+                    <label class="input-pill selected">
+                        <i class="bi bi-upload"></i> Upload File
+                        <input type="radio" name="inputType" value="file" class="d-none" checked>
+                    </label>
+
+                    <label class="input-pill">
+                        <i class="bi bi-link"></i> Enter URL
+                        <input type="radio" name="inputType" value="url" class="d-none">
+                    </label>
+
+                    <label class="input-pill">
+                        <i class="bi bi-pencil-square"></i> Paste Text
+                        <input type="radio" name="inputType" value="text" class="d-none">
+                    </label>
+                </div>
+
+                <!-- Inputs -->
+                <div id="fileInputSection">
+                    <input type="file" name="file" class="glass-input">
+                </div>
+
+                <div id="urlInputSection" style="display:none;">
+                    <input type="url" name="urlInput" class="glass-input" placeholder="https://example.com/article">
+                </div>
+
+                <div id="textInputSection" style="display:none;">
+                    <textarea name="textInput" class="glass-input" placeholder="Paste your text here..." rows="4"></textarea>
+                </div>
+
+                <textarea name="customPrompt" class="glass-input" placeholder="Custom instructions (optional)"></textarea>
+
+                <!-- Platforms -->
+                <div class="grid mt-4" style="display:grid; grid-template-columns:repeat(2,1fr); gap:16px;">
+
+                    <label class="platform-card">
+                        <i class="bi bi-linkedin platform-icon" style="color:var(--linkedin);"></i> LinkedIn
+                        <input type="checkbox" name="platforms[]" value="LinkedIn" class="d-none">
+                        <span class="tick">✓</span>
+                    </label>
+
+                    <label class="platform-card">
+                        <i class="bi bi-twitter platform-icon" style="color:var(--twitter);"></i> Twitter
+                        <input type="checkbox" name="platforms[]" value="Twitter" class="d-none">
+                        <span class="tick">✓</span>
+                    </label>
+
+                    <label class="platform-card">
+                        <i class="bi bi-journal-richtext platform-icon" style="color:var(--blog);"></i> Blog
+                        <input type="checkbox" name="platforms[]" value="Blog" class="d-none">
+                        <span class="tick">✓</span>
+                    </label>
+
+                    <label class="platform-card">
+                        <i class="bi bi-reddit platform-icon" style="color:var(--reddit);"></i> Reddit
+                        <input type="checkbox" name="platforms[]" value="Reddit" class="d-none">
+                        <span class="tick">✓</span>
+                    </label>
+
+                    <label class="platform-card">
+                        <i class="bi bi-youtube platform-icon" style="color:var(--youtube);"></i> YouTube
+                        <input type="checkbox" name="platforms[]" value="YouTube" class="d-none">
+                        <span class="tick">✓</span>
+                    </label>
+
+                    <label class="platform-card">
+                        <i class="bi bi-envelope-paper platform-icon" style="color:var(--newsletter);"></i> Newsletter
+                        <input type="checkbox" name="platforms[]" value="Newsletter" class="d-none">
+                        <span class="tick">✓</span>
+                    </label>
+
+                </div>
+
+                <div class="d-flex justify-content-between mt-3">
+                    <span class="text-muted">Selected: <span id="selectedCount">0</span></span>
+                    <button type="submit" class="submit-btn">Generate Posts</button>
+                </div>
+
+            </form>
+        </aside>
+    </div>
+</div>
+
+
+<script>
+
+    // Input Type Selection
+    document.querySelectorAll('.input-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+            document.querySelectorAll('.input-pill').forEach(x => x.classList.remove('selected'));
+            pill.classList.add('selected');
+
+            const val = pill.querySelector("input").value;
+
+            document.getElementById("fileInputSection").style.display = val === "file" ? "" : "none";
+            document.getElementById("urlInputSection").style.display = val === "url" ? "" : "none";
+            document.getElementById("textInputSection").style.display = val === "text" ? "" : "none";
+
+            pill.querySelector("input").checked = true;
+        });
+    });
+
+    // Platform Selection
+    document.querySelectorAll('.platform-card').forEach(card => {
+
+        card.addEventListener('click', () => {
+            const cb = card.querySelector("input");
+            cb.checked = !cb.checked;
+
+            card.classList.toggle("selected", cb.checked);
+
+            document.getElementById("selectedCount").innerText =
+                document.querySelectorAll('.platform-card input:checked').length;
+        });
+    });
+
+    // Show Loader on Submit
+    document.querySelector("form").addEventListener("submit", function () {
+        document.getElementById("glassLoader").style.display = "flex";
+    });
+
+</script>

@@ -1,0 +1,236 @@
+﻿@model string
+@{
+    ViewData["Title"] = "Generated Content";
+    var sections = Model.Split("###", StringSplitOptions.RemoveEmptyEntries);
+}
+
+<!-- Icons + SweetAlert + Confetti -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+    body {
+        background: linear-gradient(160deg, #F7ECFF 0%, #FFF6FD 100%);
+        font-family: 'Inter', sans-serif;
+        padding-bottom: 80px;
+    }
+
+    /* Animated gradient header */
+    .page-header {
+        padding: 24px 30px;
+        border-radius: 20px;
+        background: linear-gradient(100deg, #E4D1FF, #FFD8EC, #C6E4FF);
+        background-size: 200% 200%;
+        animation: animatedBg 7s ease infinite;
+        box-shadow: 0 20px 40px rgba(150,120,255,0.25);
+        margin-bottom: 40px;
+    }
+
+    @@keyframes animatedBg {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .page-header h2 {
+        font-weight: 800;
+        margin: 0;
+        color: #4B3F9D;
+    }
+
+    /* Back button */
+    .btn-back {
+        background: white;
+        color: #6A5ACD;
+        border-radius: 12px;
+        border: none;
+        font-weight: 700;
+        padding: 10px 18px;
+        transition: .25s ease;
+        box-shadow: 0 10px 20px rgba(150,120,255,0.25);
+    }
+
+    .btn-back:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 35px rgba(150,120,255,0.35);
+    }
+
+    /* Content Cards */
+    .platform-card {
+        border-radius: 22px;
+        padding: 28px;
+        background: rgba(255,255,255,0.55);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255,255,255,0.45);
+        box-shadow: 0 15px 35px rgba(180,160,255,0.22);
+        position: relative;
+        overflow: hidden;
+        transition: all .35s ease;
+        animation: fadeUp .7s ease both;
+    }
+
+    .platform-card:hover {
+        transform: translateY(-6px) scale(1.01);
+        box-shadow: 0 25px 60px rgba(150,120,255,0.35);
+    }
+
+    /* Hover glow ring */
+    .platform-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 22px;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(circle, rgba(255,255,255,0.7), transparent 70%);
+        transition: .35s ease;
+    }
+
+    .platform-card:hover::after {
+        opacity: 1;
+    }
+
+    /* Fade Up Animation */
+    @@keyframes fadeUp {
+        from { opacity: 0; transform: translateY(25px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Icons */
+    .platform-icon {
+        font-size: 42px;
+        margin-right: 14px;
+    }
+
+    .linkedin { color: #5A8FFF; }
+    .twitter { color: #65D8FF; }
+    .blog { color: #B49CFF; }
+    .reddit { color: #FF9063; }
+    .youtube { color: #FF6767; }
+    .newsletter { color: #FFC84D; }
+
+    /* Copy Button */
+    .copy-btn {
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        background: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 12px;
+        font-weight: 600;
+        color: #6A5ACD;
+        box-shadow: 0 8px 20px rgba(150,120,255,0.25);
+        transition: .2s;
+        overflow: hidden;
+    }
+
+    /* Shimmer effect */
+    .copy-btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -60px;
+        height: 100%;
+        width: 50px;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
+        transform: skewX(-20deg);
+        transition: .4s;
+    }
+
+    .copy-btn:hover::after {
+        left: 120%;
+    }
+
+    pre {
+        white-space: pre-wrap;
+        font-size: 15px;
+        margin-top: 12px;
+        color: #444;
+    }
+</style>
+
+<div class="container py-5">
+
+    <!-- HEADER -->
+    <div class="page-header d-flex justify-content-between align-items-center">
+        <h2>Your Generated Content</h2>
+        <a href="/Home/Index" class="btn-back">
+            <i class="bi bi-arrow-left"></i> Generate Again
+        </a>
+    </div>
+
+    <!-- CONTENT BLOCK GRID -->
+    <div class="row g-4">
+
+        @foreach (var block in sections)
+        {
+            var title = block.Split("\n")[0].Trim();
+            var content = block.Replace(title, "").Trim();
+
+            string icon = "";
+            string css = "";
+
+            if (title.Contains("LinkedIn")) { icon = "bi-linkedin"; css = "linkedin"; }
+            else if (title.Contains("Twitter")) { icon = "bi-twitter"; css = "twitter"; }
+            else if (title.Contains("Blog")) { icon = "bi-journal-richtext"; css = "blog"; }
+            else if (title.Contains("Reddit")) { icon = "bi-reddit"; css = "reddit"; }
+            else if (title.Contains("YouTube")) { icon = "bi-youtube"; css = "youtube"; }
+            else if (title.Contains("Newsletter")) { icon = "bi-envelope-paper"; css = "newsletter"; }
+
+            <div class="col-md-6">
+                <div class="platform-card">
+
+                    <!-- Copy Button -->
+                    <button class="copy-btn" onclick="copyText(this)">
+                        <i class="bi bi-clipboard"></i> Copy
+                    </button>
+
+                    <!-- Hidden Copy Target -->
+                    <textarea class="copy-data d-none">@content</textarea>
+
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="bi @icon platform-icon @css"></i>
+                        <h5 class="fw-bold m-0">@title</h5>
+                    </div>
+
+                    <pre>@content</pre>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function copyText(button) {
+        const card = button.closest(".platform-card");
+        const textArea = card.querySelector(".copy-data");
+
+        textArea.classList.remove("d-none");
+        textArea.select();
+        document.execCommand("copy");
+        textArea.classList.add("d-none");
+
+        // SUCCESS POPUP
+        Swal.fire({
+            icon: 'success',
+            title: 'Copied!',
+            text: 'Content copied successfully.',
+            showConfirmButton: false,
+            timer: 1300,
+            background: '#fff',
+            color: '#444',
+            iconColor: '#6A5ACD',
+            toast: true,
+            position: 'top-end'
+        });
+
+        // CONFETTI
+        confetti({
+            particleCount: 80,
+            spread: 65,
+            origin: { y: 0.25 }
+        });
+    }
+</script>
